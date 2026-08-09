@@ -135,9 +135,6 @@
   .no-results.show{ display:block; }
 
   /* ---------- Layout: waterfall (JS masonry), 3 columns ---------- */
-  .board-wide{
-    padding:22px 40px 0;
-  }
   .board{
     padding:22px 40px 48px;
     display:flex;
@@ -156,7 +153,6 @@
   }
   @media (max-width:900px){
     .board{padding:20px 16px 36px;}
-    .board-wide{padding:20px 16px 0;}
     .hero{padding:26px 22px 32px;}
     .search-wrap{padding:16px 16px 0;}
   }
@@ -363,13 +359,52 @@
 
   <div class="no-results" id="noResults">找不到符合的結果，換個關鍵字試試。</div>
 
-  <!-- 01. 行政庶務與櫃台服務（兩欄並排） -->
-  <div class="board-wide">
+  <div class="board">
+
+    <!-- 01. HR 聯絡窗口 -->
     <section class="section">
       <div class="section-head">
         <span class="num">01</span>
-        <h2>行政庶務與櫃台服務</h2>
-        <span class="en">General Services &amp; Front Desk</span>
+        <h2>HR 聯絡窗口</h2>
+        <span class="en">Human Resources</span>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none"><polyline points="6 9 12 15 18 9" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="rows">
+        <div class="row">
+          <div class="task">招募與任用</div>
+          <div class="who">Brian Chien <span class="ext">#8278</span></div>
+        </div>
+        <div class="row">
+          <div class="task">教育訓練</div>
+          <div class="who">Melody Chen <span class="ext">#3729</span></div>
+        </div>
+        <div class="row">
+          <div class="task">考勤相關</div>
+          <div class="who">Maggie Hsu <span class="ext">#8328</span></div>
+        </div>
+        <div class="row">
+          <div class="task">勞健保、團保</div>
+          <div class="who">Iris Chang <span class="ext">#3481</span></div>
+        </div>
+        <div class="row">
+          <div class="task">薪酬</div>
+          <div class="who">Eddie Peng <span class="ext">#8343</span></div>
+        </div>
+        <div class="row">
+          <div class="task">員工持股信託</div>
+          <div class="links">
+            <a href="https://w-portalweb3-hr.wtmec.com/HRBulletin/%E5%93%A1%E5%B7%A5%E6%8C%81%E8%82%A1%E4%BF%A1%E8%A8%97/%E7%94%B3%E8%AB%8B%E8%B7%AF%E5%BE%91%E8%88%87%E7%AA%97%E5%8F%A3.htm" target="_blank" rel="noopener">申請路徑與窗口</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. 行政庶務（含櫃台服務並排） -->
+    <section class="section">
+      <div class="section-head">
+        <span class="num">02</span>
+        <h2>行政庶務</h2>
+        <span class="en">General Services</span>
         <svg class="chevron" viewBox="0 0 24 24" fill="none"><polyline points="6 9 12 15 18 9" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </div>
       <div class="rows two-col">
@@ -417,47 +452,6 @@
           <div class="row">
             <div class="task">A棟15F 櫃檯、郵件、名片</div>
             <div class="who">Fanny Lin <span class="ext">#3500</span></div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </div>
-
-  <div class="board">
-
-    <!-- 02. HR 聯絡窗口 -->
-    <section class="section">
-      <div class="section-head">
-        <span class="num">02</span>
-        <h2>HR 聯絡窗口</h2>
-        <span class="en">Human Resources</span>
-        <svg class="chevron" viewBox="0 0 24 24" fill="none"><polyline points="6 9 12 15 18 9" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </div>
-      <div class="rows">
-        <div class="row">
-          <div class="task">招募與任用</div>
-          <div class="who">Brian Chien <span class="ext">#8278</span></div>
-        </div>
-        <div class="row">
-          <div class="task">教育訓練</div>
-          <div class="who">Melody Chen <span class="ext">#3729</span></div>
-        </div>
-        <div class="row">
-          <div class="task">考勤相關</div>
-          <div class="who">Maggie Hsu <span class="ext">#8328</span></div>
-        </div>
-        <div class="row">
-          <div class="task">勞健保、團保</div>
-          <div class="who">Iris Chang <span class="ext">#3481</span></div>
-        </div>
-        <div class="row">
-          <div class="task">薪酬</div>
-          <div class="who">Eddie Peng <span class="ext">#8343</span></div>
-        </div>
-        <div class="row">
-          <div class="task">員工持股信託</div>
-          <div class="links">
-            <a href="https://w-portalweb3-hr.wtmec.com/HRBulletin/%E5%93%A1%E5%B7%A5%E6%8C%81%E8%82%A1%E4%BF%A1%E8%A8%97/%E7%94%B3%E8%AB%8B%E8%B7%AF%E5%BE%91%E8%88%87%E7%AA%97%E5%8F%A3.htm" target="_blank" rel="noopener">申請路徑與窗口</a>
           </div>
         </div>
       </div>
