@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>文曄科技 聯絡窗口一覽表</title>
+<style>
+  :root{
+    --purple-dark:#3E1035;
+    --purple:#6E1E5A;
+    --pink:#C0154A;
+    --pink-soft:#FBE3EA;
+    --ink:#2B2B2B;
+    --ink-soft:#6b5f68;
+    --paper:#FBF8FA;
+    --line:#E9D9E1;
+    --white:#ffffff;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+  }
+
+  /* ---------- Header ---------- */
+  .hero{
+    position:relative;
+    padding:34px 48px 40px;
+    background:linear-gradient(115deg,var(--purple-dark) 0%,var(--purple) 55%,var(--pink) 130%);
+    color:var(--white);
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute;
+    right:-80px; top:-120px;
+    width:360px; height:360px;
+    border-radius:50%;
+    border:2px solid rgba(255,255,255,0.16);
+  }
+  .hero::after{
+    content:"";
+    position:absolute;
+    right:20px; bottom:-140px;
+    width:260px; height:260px;
+    border-radius:50%;
+    border:2px solid rgba(255,255,255,0.10);
+  }
+  .eyebrow{
+    font-size:12.5px;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:rgba(255,255,255,0.72);
+    margin:0 0 8px;
+    font-weight:600;
+  }
+  .hero h1{
+    margin:0;
+    font-size:clamp(24px,3vw,34px);
+    font-weight:800;
+    letter-spacing:.02em;
+  }
+  .hero p.sub{
+    margin:6px 0 0;
+    font-size:14.5px;
+    color:rgba(255,255,255,0.82);
+  }
+
+  /* ---------- Search bar ---------- */
+  .search-wrap{
+    padding:18px 40px 0;
+  }
+  .search-box{
+    position:relative;
+    max-width:480px;
+    margin:0 auto;
+  }
+  .search-box svg{
+    position:absolute;
+    left:16px; top:50%;
+    transform:translateY(-50%);
+    width:17px; height:17px;
+    stroke:var(--ink-soft);
+  }
+  .search-box input{
+    width:100%;
+    padding:12px 40px 12px 44px;
+    border-radius:999px;
+    border:1.5px solid var(--line);
+    background:var(--white);
+    font-size:14px;
+    font-family:inherit;
+    color:var(--ink);
+    outline:none;
+    box-shadow:0 2px 8px rgba(62,16,53,0.05);
+    transition:border-color .15s ease, box-shadow .15s ease;
+  }
+  .search-box input:focus{
+    border-color:var(--pink);
+    box-shadow:0 2px 10px rgba(192,21,74,0.15);
+  }
+  .search-box .clear-btn{
+    position:absolute;
+    right:10px; top:50%;
+    transform:translateY(-50%);
+    width:22px; height:22px;
+    border:none;
+    border-radius:50%;
+    background:var(--line);
+    color:var(--ink-soft);
+    font-size:13px;
+    line-height:1;
+    cursor:pointer;
+    display:none;
+    align-items:center;
+    justify-content:center;
+  }
+  .search-box.has-value .clear-btn{ display:flex; }
+  .search-meta{
+    text-align:center;
+    font-size:12.5px;
+    color:var(--ink-soft);
+    margin-top:8px;
+    min-height:16px;
+  }
+  .no-results{
+    text-align:center;
+    color:var(--ink-soft);
+    font-size:14px;
+    padding:40px 20px;
+    display:none;
+  }
+  .no-results.show{ display:block; }
+
+  /* ---------- Layout: waterfall (JS masonry), 3 columns ---------- */
+  .board{
+    padding:22px 40px 48px;
+    display:flex;
+    gap:20px;
+    align-items:flex-start;
+    opacity:0;
+    transition:opacity .2s ease;
+  }
+  .board.ready{opacity:1;}
+  .board-col{
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+    flex:1 1 0;
+    min-width:0;
+  }
+  @media (max-width:900px){
+    .board{padding:20px 16px 36px;}
+    .hero{padding:26px 22px 32px;}
+    .search-wrap{padding:16px 16px 0;}
+  }
+
+  .section{
+    width:100%;
+    background:var(--white);
+    border-radius:14px;
+    border:1px solid var(--line);
+    overflow:hidden;
+    box-shadow:0 6px 18px rgba(62,16,53,0.06);
+  }
+  .section-head{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:14px 18px;
+    background:linear-gradient(100deg,var(--purple) 0%, var(--pink) 160%);
+    cursor:pointer;
+    user-select:none;
+  }
+  .section-head .num{
+    font-size:12px;
+    font-weight:800;
+    color:rgba(255,255,255,0.75);
+    letter-spacing:.06em;
+  }
+  .section-head h2{
+    margin:0;
+    font-size:15.5px;
+    font-weight:800;
+    color:#fff;
+    letter-spacing:.02em;
+  }
+  .section-head .en{
+    font-size:11px;
+    color:rgba(255,255,255,0.75);
+    font-weight:500;
+    margin-left:auto;
+    white-space:nowrap;
+  }
+  .section-head .chevron{
+    width:16px; height:16px;
+    stroke:#fff;
+    flex-shrink:0;
+    transition:transform .2s ease;
+  }
+  .section.expanded .section-head .chevron{ transform:rotate(180deg); }
+
+  .rows{
+    display:none;
+    flex-direction:column;
+  }
+  .section.expanded .rows{ display:flex; }
+  body.searching .section .rows{ display:flex !important; }
+
+  /* two side-by-side groups inside one section */
+  .rows.two-col{ flex-direction:row; }
+  .col-group{
+    flex:1 1 0;
+    min-width:0;
+    display:flex;
+    flex-direction:column;
+  }
+  .col-group + .col-group{ border-left:1px solid var(--line); }
+  .group-title{
+    font-size:12px;
+    font-weight:800;
+    letter-spacing:.08em;
+    color:var(--purple);
+    background:var(--pink-soft);
+    padding:8px 18px;
+    border-bottom:1px solid var(--line);
+  }
+  @media (max-width:760px){
+    .rows.two-col{ flex-direction:column; }
+    .col-group + .col-group{ border-left:none; border-top:1px solid var(--line); }
+  }
+
+  .row{
+    display:flex;
+    flex-direction:column;
+    gap:3px;
+    padding:12px 18px;
+    border-bottom:1px solid var(--line);
+    transition:background .15s ease;
+  }
+  .row:nth-child(even){ background:#FDF3F6; }
+  .row:last-child{ border-bottom:none; }
+  .row.hit{ background:#FFE9EF; }
+  .row .task{
+    font-size:14px;
+    font-weight:700;
+    color:var(--ink);
+    line-height:1.4;
+  }
+  .row .who{
+    font-size:12.5px;
+    font-weight:500;
+    color:var(--ink-soft);
+    line-height:1.5;
+  }
+  .row .who .ext{
+    font-weight:700;
+    color:var(--pink);
+    margin-left:4px;
+  }
+  .row .who a{
+    color:var(--pink);
+    font-weight:700;
+    text-decoration:none;
+    word-break:break-all;
+  }
+  .row .who a:hover{ text-decoration:underline; }
+
+  /* link-style rows (policies / hotlines with no single name+ext) */
+  .row .links{
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
+    margin-top:2px;
+  }
+  .row .links a{
+    font-size:12px;
+    font-weight:600;
+    padding:3px 11px;
+    border-radius:999px;
+    background:var(--white);
+    color:var(--pink);
+    text-decoration:none;
+    border:1px solid rgba(192,21,74,0.3);
+    transition:background .15s ease, color .15s ease;
+  }
+  .row .links a:hover{
+    background:var(--pink);
+    color:#fff;
+  }
+
+  .cost-table{
+    display:none;
+    width:100%;
+    border-collapse:collapse;
+    font-size:13px;
+  }
+  .section.expanded .cost-table{ display:table; }
+  body.searching .section .cost-table{ display:table !important; }
+  .cost-table th{
+    background:var(--pink);
+    color:#fff;
+    font-weight:700;
+    text-align:center;
+    padding:10px 8px;
+    border:1px solid var(--pink);
+    letter-spacing:.02em;
+  }
+  .cost-table td{
+    border:1px solid var(--line);
+    padding:11px 10px;
+    text-align:center;
+    color:var(--ink);
+  }
+  .cost-table tbody tr:nth-child(odd) td:first-child{
+    background:var(--white);
+  }
+  .cost-table tbody tr:nth-child(even) td:first-child{
+    background:var(--pink-soft);
+  }
+  .cost-table .cost-contact{
+    font-weight:700;
+    background:var(--pink-soft);
+    vertical-align:middle;
+  }
+  .cost-table .cost-contact .ext{
+    display:block;
+    font-weight:600;
+    color:var(--pink);
+    margin-top:4px;
+  }
+
+  footer{
+    padding:18px 40px 34px;
+    font-size:12px;
+    color:var(--ink-soft);
+    text-align:center;
+  }
+</style>
+</head>
+<body>
+
+  <div class="hero">
+    <p class="eyebrow">WT MICROELECTRONICS · 文曄科技股份有限公司</p>
+    <h1>聯絡窗口一覽表</h1>
+    <p class="sub">Contact Window Directory</p>
+  </div>
+
+  <div class="search-wrap">
+    <div class="search-box" id="searchBox">
+      <svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke-width="2"/><line x1="21" y1="21" x2="16.65" y2="16.65" stroke-width="2" stroke-linecap="round"/></svg>
+      <input type="text" id="searchInput" placeholder="搜尋姓名、業務項目或分機…" autocomplete="off">
+      <button type="button" class="clear-btn" id="clearBtn" aria-label="清除">✕</button>
+    </div>
+    <p class="search-meta" id="searchMeta"></p>
+  </div>
+
+  <div class="no-results" id="noResults">找不到符合的結果，換個關鍵字試試。</div>
+
+  <div class="board">
+
+    <!-- 01. HR 聯絡窗口 -->
+    <section class="section">
+      <div class="section-head">
+        <span class="num">01</span>
+        <h2>HR 聯絡窗口</h2>
+        <span class="en">Human Resources</span>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none"><polyline points="6 9 12 15 18 9" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="rows">
+        <div class="row">
+          <div class="task">招募與任用</div>
+          <div class="who">Brian Chien <span class="ext">#8278</span></div>
+        </div>
+        <div class="row">
+          <div class="task">教育訓練</div>
+          <div class="who">Melody Chen <span class="ext">#3729</span></div>
+        </div>
+        <div class="row">
+          <div class="task">考勤相關</div>
+          <div class="who">Maggie Hsu <span class="ext">#8328</span></div>
+        </div>
+        <div class="row">
+          <div class="task">勞健保、團保</div>
+          <div class="who">Iris Chang <span class="ext">#3481</span></div>
+        </div>
+        <div class="row">
+          <div class="task">薪酬</div>
+          <div class="who">Eddie Peng <span class="ext">#8343</span></div>
+        </div>
+        <div class="row">
+          <div class="task">員工持股信託</div>
+          <div class="links">
+            <a href="https://w-portalweb3-hr.wtmec.com/HRBulletin/%E5%93%A1%E5%B7%A5%E6%8C%81%E8%82%A1%E4%BF%A1%E8%A8%97/%E7%94%B3%E8%AB%8B%E8%B7%AF%E5%BE%91%E8%88%87%E7%AA%97%E5%8F%A3.htm" target="_blank" rel="noopener">申請路徑與窗口</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. 行政庶務（含櫃台服務並排） -->
+    <section class="section">
+      <div class="section-head">
+        <span class="num">02</span>
+        <h2>行政庶務</h2>
+        <span class="en">General Services</span>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none"><polyline points="6 9 12 15 18 9" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="rows two-col">
+        <div class="col-group">
+          <div class="group-title">行政庶務</div>
+          <div class="row">
+            <div class="task">車位租賃、車隊卡、貴賓車位</div>
+            <div class="who">Ben Sheu <span class="ext">#3292</span><br>Annie Huang <span class="ext">#8690</span></div>
+          </div>
+          <div class="row">
+            <div class="task">FAE設備採購、廠商費用申請</div>
+            <div class="who">Angel Chen <span class="ext">#8935</span></div>
+          </div>
+          <div class="row">
+            <div class="task">MRO電腦、庶務文具採買</div>
+            <div class="who">Joann Wu <span class="ext">#8247</span></div>
+          </div>
+          <div class="row">
+            <div class="task">花件請領窗口</div>
+            <div class="who">Annie Huang <span class="ext">#8690</span></div>
+          </div>
+          <div class="row">
+            <div class="task">環境清潔、辦公區冷氣空調</div>
+            <div class="who">Larry Su <span class="ext">#8372</span><br>Ben Sheu <span class="ext">#3292</span></div>
+          </div>
+          <div class="row">
+            <div class="task">環境安全、保全卡借用</div>
+            <div class="who">Jim Lin <span class="ext">#8606</span></div>
+          </div>
+        </div>
+        <div class="col-group">
+          <div class="group-title">櫃台服務</div>
+          <div class="row">
+            <div class="task">14F 櫃檯、總機、郵件差旅</div>
+            <div class="who">Shannon Chiang <span class="ext">#8250</span></div>
+          </div>
+          <div class="row">
+            <div class="task">4F 櫃檯、郵件快遞</div>
+            <div class="who">Windy Chou <span class="ext">#8986</span></div>
+          </div>
+          <div class="row">
+            <div class="task">8F 櫃檯、郵件快遞</div>
+            <div class="who">Ariel Chen <span class="ext">#8678</span></div>
+          </div>
+          <div class="row">
+            <div class="task">A棟15F 櫃檯、郵件、名片</div>
+            <div class="who">Fanny Lin <span class="ext">#3500</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. 健康窗口 -->
+    <section class="section">
+      <div class="section-head">
+        <span class="num">03</span>
+        <h2>健康窗口</h2>
+        <span class="en">Health &amp; Wellness</span>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none"><polyline points="6 9 12 15 18 9" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="rows">
+        <div class="row">
+          <div class="task">健康諮詢專線</div>
+          <div class="who">安心講 免費專線 <a href="tel:0800800590">0800-800-590</a></div>
+        </div>
+        <div class="row">
+          <div class="task">紓壓信箱</div>
+          <div class="who"><a href="mailto:eapcenter.service@gmail.com">eapcenter.service@gmail.com</a></div>
+        </div>
+        <div class="row">
+          <div class="task">健康管理師</div>
+          <div class="who">Teri Tsai <span class="ext">#8235</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. 反映管道 -->
+    <section class="section">
+      <div class="section-head">
+        <span class="num">04</span>
+        <h2>反映管道</h2>
+        <span class="en">Grievance Channels</span>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none"><polyline points="6 9 12 15 18 9" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="rows">
+        <div class="row">
+          <div class="task">性騷擾防治</div>
+          <div class="who">受理專線 02-82269088 分機 8966<br>專用信箱 <a href="mailto:TW.HR@wtmec.com">TW.HR@wtmec.com</a></div>
+        </div>
+        <div class="row">
+          <div class="task">職場霸凌防治</div>
+          <div class="who">受理專線 02-82269088 分機 3797<br>專用信箱 <a href="mailto:wt_care@wtmec.com">wt_care@wtmec.com</a></div>
+        </div>
+        <div class="row">
+          <div class="task">個人資料保護聯絡窗口</div>
+          <div class="who"><a href="mailto:hr@wtmec.com">hr@wtmec.com</a></div>
+        </div>
+        <div class="row">
+          <div class="task">違反從業道德舉報</div>
+          <div class="links">
+            <a href="https://www.wtmec.com/about-us/contact-us/" target="_blank" rel="noopener">前往頁面</a>
+          </div>
+        </div>
+        <div class="row">
+          <div class="task">匿名檢舉窗口</div>
+          <div class="links">
+            <a href="https://www.wtmec.com/corporate-governance/stakeholders/" target="_blank" rel="noopener">前往頁面</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. 費用報支聯絡窗口 -->
+    <section class="section">
+      <div class="section-head">
+        <span class="num">05</span>
+        <h2>費用報支聯絡窗口</h2>
+        <span class="en">Accounting</span>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none"><polyline points="6 9 12 15 18 9" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <table class="cost-table">
+        <thead>
+          <tr>
+            <th>公司別 / 統編</th>
+            <th>會計聯絡窗口</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>文曄 84498860</td>
+            <td rowspan="3" class="cost-contact">蔡淑真 Lisa Tsai <span class="ext">#8947</span></td>
+          </tr>
+          <tr>
+            <td>新像 16413415</td>
+          </tr>
+          <tr>
+            <td>茂宣 12339246</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 06. MIS 聯絡窗口 -->
+    <section class="section">
+      <div class="section-head">
+        <span class="num">06</span>
+        <h2>MIS 聯絡窗口</h2>
+        <span class="en">Information Systems</span>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none"><polyline points="6 9 12 15 18 9" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="rows">
+        <div class="row">
+          <div class="task">電腦設備</div>
+          <div class="who">Allan Chou <span class="ext">#8858</span>、Daniel Liu <span class="ext">#3485</span></div>
+        </div>
+        <div class="row">
+          <div class="task">電話總機</div>
+          <div class="who">Daniel Liu <span class="ext">#3485</span>、Ellery Wu <span class="ext">#8789</span></div>
+        </div>
+        <div class="row">
+          <div class="task">Email 信箱</div>
+          <div class="who">Allen Chang <span class="ext">#8481</span>、Blake Chen <span class="ext">#8511</span></div>
+        </div>
+        <div class="row">
+          <div class="task">SAP 系統</div>
+          <div class="who">Mark Lee <span class="ext">#8783</span></div>
+        </div>
+        <div class="row">
+          <div class="task">網路 Networking</div>
+          <div class="who">Ellery Wu <span class="ext">#8789</span></div>
+        </div>
+        <div class="row">
+          <div class="task">資安窗口</div>
+          <div class="who"><a href="mailto:security@wtmec.com">security@wtmec.com</a></div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <footer>如聯絡窗口有異動，請洽各部門負責窗口更新資訊。</footer>
+
+  <script>
+    (function () {
+      var board = document.querySelector('.board');
+      var boardSections = Array.prototype.slice.call(board.children);
+      var allSections = Array.prototype.slice.call(document.querySelectorAll('.section'));
+      var noResults = document.getElementById('noResults');
+      var searchMeta = document.getElementById('searchMeta');
+
+      function colCount() {
+        var w = window.innerWidth;
+        if (w <= 620) return 1;
+        if (w <= 900) return 2;
+        return 3;
+      }
+
+      function layout() {
+        var n = colCount();
+
+        board.innerHTML = '';
+        var cols = [];
+        var heights = [];
+        for (var i = 0; i < n; i++) {
+          var col = document.createElement('div');
+          col.className = 'board-col';
+          board.appendChild(col);
+          cols.push(col);
+          heights.push(0);
+        }
+
+        boardSections.forEach(function (sec) {
+          var minIdx = 0;
+          for (var i = 1; i < heights.length; i++) {
+            if (heights[i] < heights[minIdx]) minIdx = i;
+          }
+          cols[minIdx].appendChild(sec);
+          heights[minIdx] += sec.getBoundingClientRect().height + 20;
+        });
+
+        board.classList.add('ready');
+      }
+
+      var resizeTimer;
+      window.addEventListener('resize', function () {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(layout, 150);
+      });
+
+      if (document.readyState === 'complete') {
+        layout();
+      } else {
+        window.addEventListener('load', layout);
+      }
+
+      // ---------- Accordion ----------
+      allSections.forEach(function (section) {
+        var head = section.querySelector('.section-head');
+        head.addEventListener('click', function () {
+          section.classList.toggle('expanded');
+        });
+      });
+
+      // ---------- Search ----------
+      var input = document.getElementById('searchInput');
+      var searchBox = document.getElementById('searchBox');
+      var clearBtn = document.getElementById('clearBtn');
+
+      function runSearch() {
+        var q = input.value.trim().toLowerCase();
+        searchBox.classList.toggle('has-value', q.length > 0);
+        document.body.classList.toggle('searching', q.length > 0);
+
+        var visibleSectionCount = 0;
+        var visibleRowCount = 0;
+
+        allSections.forEach(function (section) {
+          var rows = section.querySelectorAll('.row');
+          var tableRows = section.querySelectorAll('.cost-table tbody tr');
+          var sectionHasMatch = false;
+
+          if (rows.length) {
+            rows.forEach(function (row) {
+              var match = !q || row.textContent.toLowerCase().indexOf(q) !== -1;
+              row.style.display = match ? '' : 'none';
+              row.classList.toggle('hit', !!q && match);
+              if (match) { sectionHasMatch = true; visibleRowCount++; }
+            });
+          }
+
+          // hide a side-by-side group when none of its rows matched
+          section.querySelectorAll('.col-group').forEach(function (group) {
+            var groupRows = Array.prototype.slice.call(group.querySelectorAll('.row'));
+            var groupHasMatch = groupRows.some(function (row) {
+              return row.style.display !== 'none';
+            });
+            group.style.display = groupHasMatch ? '' : 'none';
+          });
+
+          if (tableRows.length) {
+            var tableText = section.textContent.toLowerCase();
+            var tableMatch = !q || tableText.indexOf(q) !== -1;
+            if (tableMatch) { sectionHasMatch = true; visibleRowCount++; }
+          }
+
+          section.style.display = (q && !sectionHasMatch) ? 'none' : '';
+          if (!q || sectionHasMatch) visibleSectionCount++;
+        });
+
+        noResults.classList.toggle('show', !!q && visibleSectionCount === 0);
+        searchMeta.textContent = q
+          ? (visibleSectionCount === 0 ? '' : '找到 ' + visibleRowCount + ' 筆符合「' + input.value.trim() + '」的結果')
+          : '';
+      }
+
+      input.addEventListener('input', runSearch);
+      clearBtn.addEventListener('click', function () {
+        input.value = '';
+        runSearch();
+        input.focus();
+      });
+    })();
+  </script>
+
+</body>
+</html>
